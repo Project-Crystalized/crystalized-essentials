@@ -701,7 +701,7 @@ public class CustomCoalBasedItems implements Listener {
 				}
 				boolean isCloseToTarget = false;
 				grapplingOrbState finalState = state;
-                TextDisplay blockLocTempEntity = p.getWorld().spawn(new Location(Bukkit.getWorld("world"), 0, 0, 0), TextDisplay.class, entity -> {
+                TextDisplay blockLocTempEntity = p.getWorld().spawn(new Location(p.getWorld(), 0, 0, 0), TextDisplay.class, entity -> {
                     //entity.text(text("[debug] Grapple Location"));
                 });
                 if (state.equals(grapplingOrbState.TowardsTarget)) {

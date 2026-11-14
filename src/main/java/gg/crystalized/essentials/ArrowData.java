@@ -3,6 +3,7 @@ package gg.crystalized.essentials;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.NamespacedKey;
+import org.bukkit.World;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -31,7 +32,6 @@ public class ArrowData {
 	}
 
 	enum arrowType {
-		supportive(5),
 		wind(4),
 		dragon(3),
 		explosive(2),
@@ -71,11 +71,14 @@ public class ArrowData {
 		new BukkitRunnable() {
 			@Override
 			public void run() {
-				for (AbstractArrow arrow : Bukkit.getWorld("world").getEntitiesByClass(AbstractArrow.class)) {
-					ArrowData arrow_data = CustomBows.arrows.get(arrow);
-					if (arrow_data == null) {
-						return;
-					}
+				// litestrike maps can run in any dimension now, so trails
+				// have to be drawn for arrows in every world
+				for (World world : Bukkit.getWorlds()) {
+					for (AbstractArrow arrow : world.getEntitiesByClass(AbstractArrow.class)) {
+						ArrowData arrow_data = CustomBows.arrows.get(arrow);
+						if (arrow_data == null) {
+							continue;
+						}
 
 					ParticleBuilder builder = null;
 					ParticleBuilder builder2 = null;
@@ -90,11 +93,8 @@ public class ArrowData {
 							builder.count(5);
 						}
 					}
-					//Made supportive and and dragon arrows have team constinat particles
-					if (arrow_data.arrType == ArrowData.arrowType.supportive) {
-						spawnTeamArrowTrail(arrow, arrow_data, AQUA, Color.fromRGB(0, 70, 180));
-					}
-					else if (arrow_data.arrType == ArrowData.arrowType.dragon) {
+					//Made dragon arrows have team constinat particles
+					if (arrow_data.arrType == ArrowData.arrowType.dragon) {
 						spawnTeamArrowTrail(arrow, arrow_data, DRAGON_FRIENDLY, DRAGON_ENEMY);
 					}
 					else if (arrow_data.arrType != ArrowData.arrowType.normal) {
@@ -122,6 +122,7 @@ public class ArrowData {
 						builder2.count(5);
 						builder2.offset(0, 0, 0);
 						builder2.spawn();
+					}
 					}
 				}
 			}

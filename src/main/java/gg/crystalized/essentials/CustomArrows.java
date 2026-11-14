@@ -61,11 +61,6 @@ public class CustomArrows {
 			 */
 			return;
 		}
-		//All the logic is happening in LS for the supportive arrow, as it needs to know temates etc
-		if (data.arrType == ArrowData.arrowType.supportive) {
-			return;
-		}
-
 
 		if (data.arrType.equals(ArrowData.arrowType.dragon)) {
 			//Commented to make sure all arrows do the same damage on hit with the new formuala - Mish
